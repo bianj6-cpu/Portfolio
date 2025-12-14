@@ -8,6 +8,7 @@ import SolarTermGrid from '../components/SolarTermGrid';
 import InfiniteZoomGallery from '../components/InfiniteZoomGallery';
 import HorizontalStripGallery from '../components/HorizontalStripGallery';
 import NeuralHelixGallery from '../components/NeuralHelixGallery';
+import AIInsight from '../components/AIInsight';
 
 const ProjectDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -61,7 +62,10 @@ const ProjectDetail: React.FC = () => {
   };
 
   return (
-    <div className="w-full min-h-screen bg-white">
+    <div className="w-full min-h-screen bg-white relative">
+      {/* AI Insight Overlay */}
+      <AIInsight projectTitle={project.title} projectDescription={project.description} />
+
       {/* Back Control - Sticky */}
       <div className="sticky top-24 z-40 px-6 md:px-12 pt-8 pointer-events-none">
         <Link to="/" className="inline-flex items-center gap-2 text-xs font-sans uppercase tracking-widest hover:opacity-60 transition-opacity bg-white/80 backdrop-blur-sm px-2 py-1 rounded pointer-events-auto">
